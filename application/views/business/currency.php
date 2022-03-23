@@ -1,0 +1,264 @@
+<?php include_once('leftmenu.php');?>
+
+
+<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.24/css/dataTables.bootstrap4.min.css">
+      
+<script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/1.10.24/js/jquery.dataTables.min.js"></script>
+
+<script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/1.10.24/js/dataTables.bootstrap4.min.js"></script>
+
+  <script type="text/javascript">
+        $(document).ready( function () {
+        $('#dataTable').DataTable();
+        });
+  </script>
+
+<!-- Begin Page Content -->
+    <div class="container-fluid">
+        <center><h4>Currency</h4></center>
+        <hr>
+        
+        <form class="user mt-4" id="currency_form">
+          
+          <div class="form-group row">
+            <div class="col-sm-2 mb-2 mb-sm-0">
+              <label>Currency Unit</label>
+              <select class="form-control" name="currency_type_id" required>
+                <option>Select Currency</option>
+               <?php 
+                   //checking the array have the value or not
+                      if(count($currencies)){
+                        foreach ($currencies as $sn) { ?>
+                          <option value="<?php echo $sn->id; ?>"><?php echo  $sn->currency_type;?></option>
+                          
+                       <?php }
+                      }
+                ?>  
+              </select>
+              <?php echo form_error('currency_type_id'); ?>
+            </div>
+
+            <div class="col-sm-2 mb-2 mb-sm-0">
+              <label>Treade Type</label>
+              <select class="form-control" name="trade_type" required>
+                 <option>Select Trade Type</option>
+                 <option value="1">Sell</option>
+                 <option value="2">Buy</option>
+               </select>
+               <?php echo form_error('trade_type'); ?>
+            </div>
+
+            <div class="col-sm-2 mb-2 mb-sm-0">
+              <label>Material Order</label>
+              <select class="form-control" name="material_order" id= "material_order" required>
+                 <option>Select Material Order</option>
+                 <option value="1">Limit</option>
+                 <option value="2">Market</option>
+                 <option value="3">Stop Loss</option>     
+               </select>
+               <?php echo form_error('material_order'); ?>
+            </div>
+          
+            <div class="col-sm-2 mb-2 mb-sm-0" id="inputvalue" style="display: none;">
+              <label>Value</label>
+              <input type="text" name="mvalue" class="form-control" placeholder="Enter value"/>
+            </div>
+            <input type="hidden" value="0" name="mvalue" />            
+
+
+            <div class="col-sm-2 mb-2 mb-sm-0">
+              <label>Cost Per Lot</label>
+              <input type="text" name="cost_per_lot" class="form-control" placeholder="Enter Cost Per Lot" required/>
+               <?php echo form_error('cost_per_lot'); ?>
+            </div>
+
+            <div class="col-sm-2 mb-2 mb-sm-0">
+              <label>Maximum Per Lot</label>
+              <input type="text" name="max_per_lot" class="form-control" placeholder="Enter Max Per Lot" required/>
+               <?php echo form_error('max_per_lot'); ?>
+            </div>
+          </div>  
+     
+          <div class="d-flex justify-content-center">
+            <div class="text-center mt-auto" >   
+              <button type="submit" class="btn btn-primary btn-md">Submit</button>
+            </div>
+          </div>
+        
+        </form>
+
+
+
+       <!--table view of data -->
+          <div class="table-responsive">
+            <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+              <thead>
+                <tr>
+                  <th>Currency Name</th>
+                  <th>Trade Type</th>
+                  <th>Material Order</th>
+                  <th>Dynamic Value</th>
+                  <th>Cost Per Lot</th>
+                  <th>Max Per Lot</th>
+                </tr>
+              </thead>
+              <tfoot>
+                <tr>
+                  <th>Currency Name</th>
+                  <th>Trade Type</th>
+                  <th>Material Order</th>
+                  <th>Dynamic Value</th>
+                  <th>Cost Per Lot</th>
+                  <th>Max Per Lot</th>
+                </tr>
+              </tfoot>
+              <tbody id="table_data">
+                <?php
+                    foreach ($currencies_settings as $value) {
+                      if($value->trade_type == 1){
+                        $trade_type = "Buy";
+                      }else{
+                        $trade_type = "Sell";
+                      }
+
+                      if($value->material_order_type == 1){
+                        $md_type = "Limit";
+                      }else if($value->material_order_type == 2){
+                        $md_type = "Market";
+                      }else{
+                        $md_type = "Stop Loss";
+                      }
+
+                     
+
+
+                ?>
+                <tr>
+                  <td><?php echo $value->currency_type; ?></td>
+                  <td><?php echo $trade_type; ?></td>
+                  <td><?php echo $md_type; ?></td>
+                  <td><?php echo $value->dynamic_value; ?></td>
+                  <td><?php echo $value->cost_per_lot; ?></td>
+                  <td><?php echo $value->maximum_per_lot; ?></td>
+                </tr>
+            <?php } ?>
+              </tbody>
+            </table>
+          </div>
+
+
+            <!--end table view -->          
+          
+      </div>
+      <!-- End of Main Content -->
+    </div>
+    <!-- End of Content Wrapper -->
+  </div>
+  <!-- End of Page Wrapper -->
+
+  
+
+
+
+
+<!-- Modal -->
+<div class="modal fade" id="getCodeModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLongTitle">Message Box</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body" >
+          <h5 id="getCode" style="color:black"></h5>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" data-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+<script>
+    $(document).ready(function(){
+      $('#material_order').change(function(){
+        var a = $('#material_order').val();
+        
+        if(a == 1 || a == 3){
+          $('#inputvalue').show();
+        }else{
+          $('#inputvalue').hide();
+        }
+
+
+      });
+    });
+ </script>    
+
+
+<script type="text/javascript">
+    $(document).ready(function(){
+ 
+        $('#currency_form').submit(function(e){
+            e.preventDefault(); 
+                 $.ajax({
+                     url:'<?php echo base_url();?>index.php/Business/saveCurrency',
+                     type:"post",
+                     data:new FormData(this),
+                     processData:false,
+                     contentType:false,
+                     cache:false,
+                     async:false,
+                      success: function(data){
+                        
+                        var trade_type;
+                        var md_type;
+                        var dynamic_value;
+                        var result = JSON.parse(data);
+                        var a = result['data'];
+
+                        if(a['trade_type'] == 1){
+                          trade_type = "Buy";
+                        }else{
+                          trade_type = "Sell";
+                        }
+
+                       if(a['material_order_type'] == 1){
+                         md_type = "Limit";
+                       }else if(a['material_order_type'] == 2){
+                         md_type = "Market";
+                       }else{
+                         md_type = "Stop Loss";
+                       }
+
+                      if(a['dynamic_value'] == 0){
+                         dynamic_value = "0.0";
+                      }else{
+                         dynamic_value = a['dynamic_value'];
+                      }
+                      
+                         var html = '<tr>';
+                         html += '<td>'+a['currency_type']+'</td>';
+                         html += '<td>'+trade_type+'</td>';
+                         html += '<td>'+md_type+'</td>';
+                         html += '<td>'+dynamic_value+'</td>';
+                         html += '<td>'+a['cost_per_lot']+'</td>';
+                         html += '<td>'+a['maximum_per_lot']+'</td></tr>';
+
+                           $("#table_data").prepend(html);
+                           $("#getCode").html(result['msg']);
+                           $("#getCodeModal").modal('toggle');
+                          $("#currency_form")[0].reset();
+                   }
+                 });
+            });
+         
+ 
+    });
+     
+</script>
