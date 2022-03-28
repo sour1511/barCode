@@ -45,10 +45,6 @@
       <!-- Divider -->
       <hr class="sidebar-divider my-0">
 
-     <?php 
-        $user_role = $this->session->userdata('user_role');
-        if($user_role != 3 ) {
-     ?> 
       <!-- Nav Item - Dashboard -->
       <li class="nav-item active">
         <a class="nav-link" href="<?php echo site_url('business/dashboard'); ?>">
@@ -56,6 +52,11 @@
           <span>Dashboard</span></a>
       </li>
 
+      <?php 
+        $user_role = $this->session->userdata('user_role');
+        if($user_role == 1 ) {
+     ?> 
+    
       <!-- Nav Item - Add Oragnization -->
       <li class="nav-item active">
         <a class="nav-link" href="<?php echo site_url('business/addOrg'); ?>">
@@ -63,7 +64,7 @@
           <span>Add Oragnization</span></a>
       </li>
 
-      
+    <?php } ?>  
       <!-- Nav Item - Pages Collapse Menu -->
       <li class="nav-item active">
         <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
@@ -80,11 +81,7 @@
         </div>
       </li>
 
-
-     
-
-    <?php } ?>
-    
+ 
     <!-- Nav Item - Customer list -->
       <li class="nav-item active">
         <a class="nav-link" href="<?php echo site_url('Business/currency'); ?>">

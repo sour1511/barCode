@@ -1,3 +1,10 @@
+<?php 
+    
+     $user_role = $this->session->userdata('user_role');
+     if($user_role == 1 ) { 
+
+?>
+
 <?php include_once('leftmenu.php');?>
 
 
@@ -9,7 +16,7 @@
 
       <script type="text/javascript">
            $(document).ready( function () {
-            $('#dataTable').DataTable();
+             $('#dataTable').DataTable();
             });
       </script>
 
@@ -71,7 +78,6 @@
                       <th>Logo</th>
                       <th>Website</th>
                       <th>Email</th>
-                      <th>About Us</th>
                       <th>Status</th>
                       <th>Action</th>
                       
@@ -83,7 +89,6 @@
                       <th>Logo</th>
                       <th>Website</th>
                       <th>Email</th>
-                      <th>About Us</th>
                       <th>Status</th>
                       <th>Action</th>
                     </tr>
@@ -103,7 +108,6 @@
                       <td class="img"><img src="<?php echo $logo; ?>" height = "50px" width = "50px"/></td>
                       <td><?php echo $value->website; ?></td>
                       <td><?php echo $value->org_email; ?></td>
-                      <td><?php echo $value->description; ?></td>
                       <td><?php echo $status; ?></td>
                       <td>
                           <?php if($value->status == 0) { ?>
@@ -205,7 +209,6 @@
                         html += '<td>'+logo+'</td>';
                         html += '<td>'+a['website']+'</td>';
                         html += '<td>'+a['org_email']+'</td>';
-                        html += '<td>'+a['description']+'</td>';
                         html += '<td>'+status+'</td>';
                         html += '<td>'+btn+'</td></tr>';
 
@@ -226,39 +229,21 @@
           data: {'org_id': id, 'status': status},
           success: function(data){
             var result = JSON.parse(data);
-                        var a = result['data'];
-                        console.log(a['id']);
-
-                        var image = "<?php echo base_url(); ?>/uploads/Org_logo/"+a['logo'] ;
-
-            var logo = '<img src="' +image+ '" style="height:50px; width:50px" />';
-            var org_id, status, btn;   
-            if(a['status'] == 0){
-              org_id = a['id'];
-              status = 'De-activate';
-              btn = '<a class="btn btn-primary" onclick="activate('+org_id+', 1)" style="color:white">Activate</a>'
-            }else{
-              status = 'Activate';
-              btn = '<a class="btn btn-primary" onclick="activate('+org_id+', 0)" style="color:white">De-Activate</a>'
-            }
-
-
-                
-                var html = '<tr>';
-                html += '<td>'+a['org_name']+'</td>';
-                html += '<td>'+logo+'</td>';
-                html += '<td>'+a['website']+'</td>';
-                html += '<td>'+a['org_email']+'</td>';
-                html += '<td>'+a['description']+'</td>';
-                html += '<td>'+status+'</td>';
-                html += '<td>'+btn+'</td></tr>';
-
-                  $("#table_data").prepend(html);
+           
                   $("#successModal").modal('toggle');
                   $("#successMsg").html(result['msg']);
-                 
-                      }
-                    });
-              }  
+
+                  $('#successModal').on('hidden.bs.modal', function() {
+                    window.location.reload();
+                  });
+            }
+          });
+        }  
 
 </script>
+
+<?php } else {  ?>
+
+<h1>You are not authorized to access this page.</h1>
+
+<?php } ?>
