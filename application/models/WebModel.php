@@ -25,7 +25,7 @@ class WebModel extends CI_Model {
 
             $this->db->where('device_id',$device_id);
             $this->db->update('tbl_authentication', $update);
-            $result =  array('status'=>'success','message'=> "Auth token successfully updated");
+            $result =  array('status'=>'success','message'=> "Auth token successfully updated", "auth_token" => $token);
 
           }else{
             
@@ -34,8 +34,9 @@ class WebModel extends CI_Model {
                 "auth_token" => $token
             );
 
-            $this->db->insert('tbl_authentication', $insert_data);
-            $result =  array('status'=>'success','message'=> "Auth token generated successfully");
+            $id = $this->db->insert_id('tbl_authentication', $insert_data);
+            
+            $result =  array('status'=>'success','message'=> "Auth token generated successfully", "auth_token => $token");
         }   
 
         return $result;
@@ -74,7 +75,11 @@ class WebModel extends CI_Model {
 
             $this->db->where('client_code',$client_code);
             $this->db->update('tbl_users', $update);
-            $result =  array('status'=>'success','message'=> "Device ID successfully updated");
+
+            $this->db->where(['client_code' =>$client_code]);
+            $data = $this->db->get('tbl_users')->row();
+
+            $result =  array('status'=>'success','message'=> "Device ID successfully updated", 'result' => $data);
         }
 
         return $result;
