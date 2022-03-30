@@ -108,34 +108,33 @@ class Business extends CI_Controller {
 
 	public function createGroup(){
 		$this->load->model('business_model');
+		$groups = $this->business_model->fetch_users_groups();
+		$this->load->view('business/createGroup', ['groups' => $groups]);
+	}
+
+	
+	public function userManagement(){
+		$this->load->model('business_model');
 		$users = $this->business_model->fetch_users();
-		$this->load->view('business/createGroup', ['users' => $users]);
+		$groups = $this->business_model->fetch_groups();
+		$this->load->view('business/usersManagement', ['users' => $users, 'groups' => $groups]);
 	}
 
 	public function saveGroup(){
-
 		$arr = $this->input->post('user_ids');
-		
 		$this->load->model('business_model'); 
-
 		$gdata = array(
 			'gname' => $this->input->post('gname')
 		);
-
 		$group_id = $this->business_model->group_create($gdata);
 
 		for($i = 0; $i < sizeof($arr); $i++){
-
 			$data = array(
 				'group_id' => $group_id,
 				'user_id' => $arr[$i]
 			);
-
 			$this->business_model->insertGroup($data);
-
 		}
-
-		
 		$msg = array(
 			'result' => 'success',
 			'msg' => 'Group is succcessfully created.'
@@ -185,6 +184,29 @@ class Business extends CI_Controller {
 	}
 
 
+	public function addUser(){
+		$data = array(
+			'fname' => $this->input->post('fname'),
+			'lname' => $this->input->post('lname'),
+			'email' => $this->input->post('email'),
+			'password' => $this->input->post('password'),
+			'mobno' => $this->input->post('mobno'),
+			'group_id' => $this->input->post('group_id'),
+		);
+
+		
+			
+		$this->load->model('business_model'); 
+		$result= $this->business_model->insertuser($data);
+		
+
+		$msg = array(
+			'result' => 'success',
+			'msg' => 'User succcessfully added',
+			'data' => $result
+		);
+		echo json_encode($msg);
+	}
 
 
 

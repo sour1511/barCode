@@ -9,7 +9,105 @@ class WebModel extends CI_Model {
         
     }
 
-   //login model
+    //generate auth token
+    public function generateToken($data){
+        $device_id = $data['device_id'];
+        $this->db->where(['device_id' =>$device_id]);
+        $data = $this->db->get('tbl_authentication')->row();
+
+        //generate token
+        $token = bin2hex(openssl_random_pseudo_bytes(25));
+
+        if($data){
+            $update  = array(
+                "auth_token" => $token
+            );
+
+            $this->db->where('device_id',$device_id);
+            $this->db->update('tbl_authentication', $update);
+            $result =  array('status'=>'success','message'=> "Auth token successfully updated");
+
+          }else{
+            
+            $insert_data  = array(
+                "device_id" => $device_id,
+                "auth_token" => $token
+            );
+
+            $this->db->insert('tbl_authentication', $insert_data);
+            $result =  array('status'=>'success','message'=> "Auth token generated successfully");
+        }   
+
+        return $result;
+    }
+
+
+    //Authentication check with token
+    function auth_token_validation($auth_token){
+        $this->db->where(['auth_token' =>$auth_token]);
+        $token = $this->db->get('tbl_authentication')->row();
+        if($token){
+            return 0;
+        }else{
+            return 1;
+        }
+    }
+
+    //update device id
+    public function update_device($data){
+        header("Content-type:application/json");
+		$jsdata=json_decode(file_get_contents('php://input'),true);
+
+		//auth check
+		$headers = apache_request_headers();
+		$auth_token = $headers['auth_token'];
+
+        $this->auth_token_validation($auth_token);
+		if($this->auth_token_validation($auth_token) == 1){
+			$result =  array('status'=>'failed','message'=> "Authentication failed !");
+		}else{
+            $device_id = $data['device_id'];
+            $client_code = $data['client_code'];
+            $update  = array(
+                "device_id" => $device_id
+            );
+
+            $this->db->where('client_code',$client_code);
+            $this->db->update('tbl_users', $update);
+            $result =  array('status'=>'success','message'=> "Device ID successfully updated");
+        }
+
+        return $result;
+    }
+
+
+
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+    //login model
     public function loginuser($data){
       
       $email = $data['email'];

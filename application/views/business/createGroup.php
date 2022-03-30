@@ -16,7 +16,7 @@
         	<!-- DataTales Example -->
           <div class="card shadow mb-4">
             <div class="card-header py-3">
-              <h6 class="m-0 font-weight-bold text-primary">List of Users</h6>
+              <h6 class="m-0 font-weight-bold text-primary">List of Groups</h6>
             </div>
 
             <div class="card-header py-3">
@@ -29,6 +29,7 @@
                   <thead>
                     <tr>
                       <th>#</th>
+                      <th>Group Name</th>
                       <th>First Name</th>
                       <th>Last Name</th>
                       <th>Email</th>
@@ -38,6 +39,7 @@
                   <tfoot>
                     <tr>
                       <th>#</th>
+                      <th>Group Name</th>
                       <th>First Name</th>
                       <th>Last Name</th>
                       <th>Email</th>
@@ -46,10 +48,14 @@
                   </tfoot>
                   <tbody>
                   	<?php
-                  		foreach ($users as $value) {
+                  		foreach ($groups as $value) {
+                        $group_id = $value->group_id;
+                        $this->load->model('business_model');
+		                    $gname = $this->business_model->fetch_groupname($group_id);
                   	?>
                     <tr>
                       <td><input type="checkbox" id= "checkbox_id" name="checkbox_id[]" value="<?php echo $value->id; ?>"/></td>
+                      <td><?php echo $gname; ?></td>
                       <td><?php echo $value->fname; ?></td>
                       <td><?php echo $value->lname; ?></td>
                       <td><?php echo $value->email; ?></td>

@@ -38,6 +38,11 @@ class Business_model extends CI_Model{
 	}
 
 
+	public function fetch_groups(){
+		$query = $this->db->get('tbl_group');
+		return $query->result();
+	}
+
 	public function fetch_users(){
 		$query = $this->db->get('tbl_users');
 		return $query->result();
@@ -61,11 +66,10 @@ class Business_model extends CI_Model{
 	}
 
 	
-
+	
 	public function fetch_users_groups(){
 		$query = $this->db->query("SELECT u.*, ug.group_id FROM tbl_users_groups as ug, tbl_users as u WHERE ug.user_id = u.id");
 		return $query->result();
-		
 	}
 
 	public function activateOrg($org_id, $status){
@@ -78,7 +82,23 @@ class Business_model extends CI_Model{
 		return $q->row();
 	}
 
+	public function insertuser($data){
+		$result= $this->db->insert('tbl_users',$data);
+		$id = $this->db->insert_id();
+		$q = $this->db->query("SELECT u.*, (SELECT gname from tbl_group g WHERE g.id = u.group_id) as gname FROM tbl_users u, tbl_group g where u.id = '$id' LIMIT 0 ,1");
+		$r = $q->result();
+		return $r[0];	
+	}
 
+	
+
+	// public function fetch_users_with_gname(){
+	// 	$result= $this->db->insert('tbl_users',$data);
+	// 	$id = $this->db->insert_id();
+	// 	$q = $this->db->query("SELECT u.*, (SELECT gname from tbl_group g WHERE g.id = u.group_id) as gname FROM tbl_users u, tbl_group g where u.id = '$id' LIMIT 0 ,1");
+	// 	$r = $q->result();
+	// 	return $r[0];	
+	// }
 
 
 

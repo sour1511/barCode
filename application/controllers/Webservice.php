@@ -10,6 +10,50 @@ class Webservice extends CI_Controller {
         //$this->load->library('email');
     }
 
+   //generate auth token
+   public function generate_auth_Token(){
+     $data = (array) json_decode(file_get_contents('php://input')); 
+     $result = $this->WebModel->generateToken($data);
+      
+     print json_encode($result);
+
+  }
+
+  //update device id
+  public function updateDevice_id(){
+    $data = (array) json_decode(file_get_contents('php://input')); 
+    $result = $this->WebModel->update_device($data);
+    
+    print json_encode($result);
+  }
+
+
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
     //login
     public function login(){
       $data = (array) json_decode(file_get_contents('php://input')); 

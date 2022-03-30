@@ -92,9 +92,9 @@
 
       <!-- Nav Item - role management -->
       <li class="nav-item active">
-        <a class="nav-link" href="#">
+        <a class="nav-link" href="<?php echo site_url('Business/userManagement'); ?>">
           <i class="fas fa-fw fa-user"></i>
-          <span>Role Management</span>
+          <span>User Management</span>
         </a>
       </li> 
 
@@ -102,7 +102,7 @@
        <li class="nav-item active">
         <a class="nav-link" href="<?php echo site_url('Business/createGroup'); ?>">
           <i class="fas fa-fw fa-user"></i>
-          <span>Create Group</span>
+          <span>Group Management</span>
         </a>
       </li> 
 
