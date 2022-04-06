@@ -82,14 +82,7 @@
       </li>
 
  
-    <!-- Nav Item - Customer list -->
-      <li class="nav-item active">
-        <a class="nav-link" href="<?php echo site_url('Business/currency'); ?>">
-          <i class="fas fa-fw fa-user"></i>
-          <span>Currency Setting</span>
-        </a>
-      </li> 
-
+    
       <!-- Nav Item - role management -->
       <li class="nav-item active">
         <a class="nav-link" href="<?php echo site_url('Business/userManagement'); ?>">

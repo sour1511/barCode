@@ -214,17 +214,21 @@
 
           
     function userNotification(){
-        if($("#user_checkbox_id").prop('checked') == true){
+      var checkedNum = $('input[name="user_checkbox_id[]"]:checked').length;
+        if (!checkedNum) {
 
-            var usersIDs = $("#dataTable1 input:checkbox:checked").map(function(){      
-                return $(this).val();
-            }).get();
-            
-            alert(usersIDs);
-        }else{
             var html = "<label>Please select the users from below the tables by clicking the checkbox.</label>";
             $("#getCode").html(html);
             $("#successModal").modal('toggle');
+
+        }else{
+            var values = new Array();
+            $.each($("input[name='user_checkbox_id[]']:checked").map(function(){
+                    values.push($(this).val());
+                }))
+               
+                var ids = (values.join (", "));
+                alert(ids);
         }
         
     }

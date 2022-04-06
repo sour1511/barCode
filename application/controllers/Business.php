@@ -149,19 +149,6 @@ class Business extends CI_Controller {
 		$this->load->view('business/notification', ['users' => $users, 'users_groups' => $groups ]);
 	}
 	
-
-	public function sendPushNotification(){
-		$arr = $this->input->post('user_ids');
-		//print_r($arr);
-
-		$msg = array(
-			'result' => 'success',
-			'msg' => 'Push notification is succcessfully sent.'
-		);
-		echo json_encode($msg);
-	}
-
-
 	public function statusUpdateOrg(){
 		$org_id = $this->input->post('org_id');
 		$status = $this->input->post('status');
@@ -207,6 +194,92 @@ class Business extends CI_Controller {
 		);
 		echo json_encode($msg);
 	}
+
+
+	public function sendPushNotification(){
+		$arr = $this->input->post('user_ids');
+		$device_id = 'dF-dx0noQD-Z5VmW9wRzFz:APA91bGpHgshqtGR5L0zEK-JppddKRd8tdD74vXKO1RLXaYxxXHlA8alB8cWsohcdpADxqwrefz4b_obaA7eLQXMeXiN_2SRMAQuTj5criDLdcAVkhiHLMQtaK1D2UP7o83KTAiWGNYP';
+		$result = $this->pushNotification($device_id);
+		$msg = array(
+			'result' => 'success',
+			'msg' => 'Push notification is succcessfully sent.'
+		);
+		echo json_encode($msg);
+	}
+
+
+	public function pushNotification($device_id){
+		 // FCM API Url
+		 $url = 'https://fcm.googleapis.com/fcm/send';
+
+		 // Put your Server Key here
+		 $apiKey = "AAAA0x6O-2Q:APA91bEIPbcLGuBKDzVbohc0DeCFgradSYmvMWAQsoBsYQ7xDA2T9ySCAaMwGsYDKMSVafkasdQdT12xki1c6wCrqZGeKSdvJa-qPsM0UQlhIwJ_rwJ2Jc4o8rIZg5H9KRcYinApUFU4";
+	   
+		 // Compile headers in one variable
+		 $headers = array (
+		   'Authorization:key=' . $apiKey,
+		   'Content-Type:application/json'
+		 );
+	   
+		 // Add notification content to a variable for easy reference
+		 $notifData = [
+		   'title' => "Trade Currency Setting",
+		   'body' => "Test notification body",
+		 ];
+	   
+		 $dataPayload = ['to'=> 'Sourabh', 
+		 'points'=>80, 
+		 'other_data' => 'Here you get the ID of currency settings'
+		 ];
+	   
+		 // Create the api body
+		 $apiBody = [
+		   'notification' => $notifData,
+		   'data' => $dataPayload, //Optional
+		   'time_to_live' => 600, // optional - In Seconds
+		   'to' => $device_id
+		 ];
+	   
+		 // Initialize curl with the prepared headers and body
+		 $ch = curl_init();
+		 curl_setopt ($ch, CURLOPT_URL, $url);
+		 curl_setopt ($ch, CURLOPT_POST, true);
+		 curl_setopt ($ch, CURLOPT_HTTPHEADER, $headers);
+		 curl_setopt ($ch, CURLOPT_RETURNTRANSFER, true);
+		 curl_setopt ($ch, CURLOPT_POSTFIELDS, json_encode($apiBody));
+	   
+		 // Execute call and save result
+		 $result = curl_exec($ch);
+		 // Close curl after call
+		 curl_close($ch);
+	   
+		 return $result;
+	}
+	
+
+	
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

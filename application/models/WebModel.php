@@ -34,7 +34,7 @@ class WebModel extends CI_Model {
                 "auth_token" => $token
             );
 
-            $id = $this->db->insert_id('tbl_authentication', $insert_data);
+            $id = $this->db->insert('tbl_authentication', $insert_data);
             
             $result =  array('status'=>'success','message'=> "Auth token generated successfully", "auth_token => $token");
         }   

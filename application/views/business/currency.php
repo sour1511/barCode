@@ -24,7 +24,7 @@
             <div class="col-sm-2 mb-2 mb-sm-0">
               <label>Currency Unit</label>
               <select class="form-control" name="currency_type_id" required>
-                <option>Select Currency</option>
+                <option>Currency</option>
                <?php 
                    //checking the array have the value or not
                       if(count($currencies)){
@@ -41,7 +41,7 @@
             <div class="col-sm-2 mb-2 mb-sm-0">
               <label>Treade Type</label>
               <select class="form-control" name="trade_type" required>
-                 <option>Select Trade Type</option>
+                 <option>Trade Type</option>
                  <option value="1">Sell</option>
                  <option value="2">Buy</option>
                </select>
@@ -51,7 +51,7 @@
             <div class="col-sm-2 mb-2 mb-sm-0">
               <label>Material Order</label>
               <select class="form-control" name="material_order" id= "material_order" required>
-                 <option>Select Material Order</option>
+                 <option>Material Order</option>
                  <option value="1">Limit</option>
                  <option value="2">Market</option>
                  <option value="3">Stop Loss</option>     
@@ -61,20 +61,20 @@
           
             <div class="col-sm-2 mb-2 mb-sm-0" id="inputvalue" style="display: none;">
               <label>Value</label>
-              <input type="text" name="mvalue" class="form-control" placeholder="Enter value"/>
+              <input type="text" name="mvalue" class="form-control" placeholder="Value"/>
             </div>
             <input type="hidden" value="0" name="mvalue" />            
 
 
             <div class="col-sm-2 mb-2 mb-sm-0">
               <label>Cost Per Lot</label>
-              <input type="text" name="cost_per_lot" class="form-control" placeholder="Enter Cost Per Lot" required/>
+              <input type="text" name="cost_per_lot" class="form-control" placeholder="Cost Per Lot" required/>
                <?php echo form_error('cost_per_lot'); ?>
             </div>
 
             <div class="col-sm-2 mb-2 mb-sm-0">
               <label>Maximum Per Lot</label>
-              <input type="text" name="max_per_lot" class="form-control" placeholder="Enter Max Per Lot" required/>
+              <input type="text" name="max_per_lot" class="form-control" placeholder="Max Per Lot" required/>
                <?php echo form_error('max_per_lot'); ?>
             </div>
           </div>  
@@ -159,28 +159,27 @@
   
 
 
-
-
-<!-- Modal -->
-<div class="modal fade" id="getCodeModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered" role="document">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title" id="exampleModalLongTitle">Message Box</h5>
-        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-          <span aria-hidden="true">&times;</span>
-        </button>
-      </div>
-      <div class="modal-body" >
-          <h5 id="getCode" style="color:black"></h5>
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-primary" data-dismiss="modal">Close</button>
+  <!-- Message Modal-->
+  <div class="modal fade" id="getCodeModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="exampleModalLabel">Message Info</h5>
+          <button class="close" type="button" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">×</span>
+          </button>
+        </div>
+            <div style="padding: 4%">
+            <p id="getCode"></p>
+              <p>Now you select the users and groups where you want to send this created setting by clicking the below button</p>
+              <div id="btnhtml"></div>
+            </div>             
+        <div class="modal-footer">
+          <button class="btn btn-secondary" type="button" data-dismiss="modal">Cancel</button>
+        </div>
       </div>
     </div>
   </div>
-</div>
-
 
 
 
@@ -249,16 +248,25 @@
                          html += '<td>'+dynamic_value+'</td>';
                          html += '<td>'+a['cost_per_lot']+'</td>';
                          html += '<td>'+a['maximum_per_lot']+'</td></tr>';
+                         
+                         id =  a['id'];
+                        
+                          $("#table_data").prepend(html);
 
-                           $("#table_data").prepend(html);
                            $("#getCode").html(result['msg']);
                            $("#getCodeModal").modal('toggle');
-                          $("#currency_form")[0].reset();
+                           btnhtml = "<button class='btn btn-primary' onclick='redirectfunction("+id+")'>Redirect</button>";
+                           $("#btnhtml").html(btnhtml);
+                           $("#currency_form")[0].reset();
                    }
                  });
             });
          
  
     });
+
+    function redirectfunction(id){
+      location.replace('http://localhost/TradeTnex/index.php/Business/notification?id='+id);
+    }
      
 </script>
