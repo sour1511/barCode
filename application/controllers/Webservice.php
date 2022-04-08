@@ -28,7 +28,20 @@ class Webservice extends CI_Controller {
   }
 
 
-   
+  //get the currency setting
+  public function getCallDetails(){
+    $data = (array) json_decode(file_get_contents('php://input')); 
+    $result = $this->WebModel->fetch_currency_setting($data);
+    print json_encode($result);
+  } 
+
+
+  //get the currency setting
+  public function StoreCallResponse(){
+    $data = (array) json_decode(file_get_contents('php://input')); 
+    $result = $this->WebModel->updateCallResponse($data);
+    print json_encode($result);
+  } 
    
    
    

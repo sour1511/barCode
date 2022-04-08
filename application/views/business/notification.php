@@ -31,39 +31,25 @@
                     <tr>
                       <th>#</th>
                       <th>Group Name</th>
-                      <th>First Name</th>
-                      <th>Last Name</th>
-                      <th>Email</th>
-                      <th>Mobile</th>
-                   
                     </tr>
                   </thead>
                   <tfoot>
                     <tr>
                       <th>#</th>
                       <th>Group Name</th>
-                      <th>First Name</th>
-                      <th>Last Name</th>
-                      <th>Email</th>
-                      <th>Mobile</th>
                     </tr>
                   </tfoot>
                   <tbody>
                   	<?php
-                  		foreach ($users_groups as $value) {
+                  		foreach ($groups as $value) {
 
-                           $group_id =  $value->group_id;
-                           $this->load->model('business_model');
-		                   $gname = $this->business_model->fetch_groupname($group_id); 
+                           $group_id =  $value->id;
+                          
                   	?>
                     <tr>
-                      <td><input type="checkbox" class="checkbox_id" name="checkbox_id[]" value="<?php echo $value->group_id; ?>"/></td>
-                      <td><?php print_r($gname); ?></td>
-                      <td><?php echo $value->fname; ?></td>
-                      <td><?php echo $value->lname; ?></td>
-                      <td><?php echo $value->email; ?></td>
-                      <td><?php echo $value->mobno; ?></td>
-                    </tr>
+                      <td><input type="checkbox" class="checkbox_id" name="checkbox_id[]" value="<?php echo $group_id; ?>"/></td>
+                      <td><?php echo $value->gname; ?></td>
+                      </tr>
                 <?php } ?>
                   </tbody>
                 </table>
@@ -176,6 +162,14 @@
 <script>
     function createModal(){
 
+        url = "<?php echo $_SERVER['REQUEST_URI']; ?>";
+        var id;
+        if(url.substring(url.lastIndexOf('=') + 1)){
+          id = url.substring(url.lastIndexOf('=') + 1);
+        }
+
+       
+
         var checkedNum = $('input[name="checkbox_id[]"]:checked').length;
         if (!checkedNum) {
 
@@ -190,12 +184,12 @@
                     values.push($(this).val());
                 }))
                
-                var ids = (values.join (", "));
+                var ids = (values.join (","));
 
                 $.ajax({
                 url:'<?php echo base_url();?>index.php/Business/sendPushNotification',
                 type:"post",
-                data: {'user_ids' : ids},
+                data: {'user_ids' : ids, 'setting_id' : id},
                 
                 success: function(data){
                     var result = JSON.parse(data);
@@ -214,6 +208,11 @@
 
           
     function userNotification(){
+      url = "<?php echo $_SERVER['REQUEST_URI']; ?>";
+        var id;
+        if(url.substring(url.lastIndexOf('=') + 1)){
+          id = url.substring(url.lastIndexOf('=') + 1);
+        }
       var checkedNum = $('input[name="user_checkbox_id[]"]:checked').length;
         if (!checkedNum) {
 
@@ -227,8 +226,21 @@
                     values.push($(this).val());
                 }))
                
-                var ids = (values.join (", "));
-                alert(ids);
+                var ids = (values.join (","));
+
+                $.ajax({
+                url:'<?php echo base_url();?>index.php/Business/sendPushNotification_users',
+                type:"post",
+                data: {'user_ids' : ids, 'setting_id' : id},
+                
+                success: function(data){
+                    var result = JSON.parse(data);
+                    $("#getCode").html(result['msg']);
+                    $("#groupModal").modal('hide');
+                    $("#successModal").modal('toggle');
+                    
+                    }
+                });   
         }
         
     }

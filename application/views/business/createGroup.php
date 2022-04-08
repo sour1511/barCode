@@ -28,39 +28,28 @@
                 <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
                   <thead>
                     <tr>
-                      <th>#</th>
+                      <th>Group ID</th>
                       <th>Group Name</th>
-                      <th>First Name</th>
-                      <th>Last Name</th>
-                      <th>Email</th>
-                      <th>Mobile</th>
+                      <th>Date</th>
                     </tr>
                   </thead>
                   <tfoot>
                     <tr>
-                      <th>#</th>
+                      <th>Group ID</th> 
                       <th>Group Name</th>
-                      <th>First Name</th>
-                      <th>Last Name</th>
-                      <th>Email</th>
-                      <th>Mobile</th>
+                      <th>Created Date</th>
                     </tr>
                   </tfoot>
-                  <tbody>
+                  <tbody id="table_data">
                   	<?php
                   		foreach ($groups as $value) {
-                        $group_id = $value->group_id;
-                        $this->load->model('business_model');
-		                    $gname = $this->business_model->fetch_groupname($group_id);
+                       
                   	?>
                     <tr>
-                      <td><input type="checkbox" id= "checkbox_id" name="checkbox_id[]" value="<?php echo $value->id; ?>"/></td>
-                      <td><?php echo $gname; ?></td>
-                      <td><?php echo $value->fname; ?></td>
-                      <td><?php echo $value->lname; ?></td>
-                      <td><?php echo $value->email; ?></td>
-                      <td><?php echo $value->mobno; ?></td>
-                    </tr>
+                      <td><?php echo $value->id; ?></td>
+                      <td><?php echo $value->gname; ?></td>
+                      <td><?php echo $value->cdate; ?></td>
+                     </tr>
                 <?php } ?>
                   </tbody>
                 </table>
@@ -116,35 +105,37 @@
 
 <script>
     function createModal(){
-      var checkedNum = $('input[name="checkbox_id[]"]:checked').length;
-        if (checkedNum) {
-            $('#groupModal').modal('show');
-        }else{
-            var html = "<label>Please select the users from below the tables by clicking the checkbox.</label>";
-            $("#getCode").html(html);
-            $("#successModal").modal('toggle');
-                 
-        } 
-    }    
+      $('#groupModal').modal('show');
+   }    
 
     function create(){
         var gname = $('#gname').val();
-        var searchIDs = $("#dataTable input:checkbox:checked").map(function(){
-                            return $(this).val();
-                        }).get(); 
-        
-                        
         $.ajax({
                 url:'<?php echo base_url();?>index.php/Business/saveGroup',
                 type:"post",
-                data: {'gname': gname, 'user_ids' : searchIDs},
+                data: {'gname': gname},
                 
                 success: function(data){
                 var result = JSON.parse(data);
-               
+
+                var a = result['data'];
+                console.log(a);
+
+                if(a) {
+                  var html = '<tr>';
+                  html += '<td>'+a['id']+'</td>';
+                  html += '<td>'+a['gname']+'</td>';
+                  html += '<td>'+a['cdate']+'</td></tr>';
+
+                }
+
+                
+
                  $("#getCode").html(result['msg']);
                  $("#groupModal").modal('hide');
                  $("#successModal").modal('toggle');
+                 $("#table_data").prepend(html);
+                
                  
             }
         });

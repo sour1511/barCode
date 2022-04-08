@@ -48,25 +48,22 @@ class Business_model extends CI_Model{
 		return $query->result();
 	}
 
-	public function fetch_groupname($group_id){
-		$query = $this->db->query("select gname from tbl_group where id = '$group_id'");
-		$a = $query->result();
+	public function fetch_groupname($gname){
+		$query = $this->db->query("select * from tbl_group where gname = '$gname'");
+		$a = $query->num_rows();
+		if($a > 0){
+			return 0;
+		}else{
+			return 1;
+		}
+	}
+
+	public function fetch_gname($id){
+		$q = $this->db->query("select gname from tbl_group where id = '$id'");
+		$a = $q->result();
 		return $a[0]->gname;
 	}
 
-	public function group_create($data){
-		$result= $this->db->insert('tbl_group',$data);
-		$id = $this->db->insert_id();
-		return $id;
-	}
-
-
-	public function insertGroup($data){
-		return $this->db->insert('tbl_users_groups',$data);
-	}
-
-	
-	
 	public function fetch_users_groups(){
 		$query = $this->db->query("SELECT u.*, ug.group_id FROM tbl_users_groups as ug, tbl_users as u WHERE ug.user_id = u.id");
 		return $query->result();
@@ -91,6 +88,22 @@ class Business_model extends CI_Model{
 	}
 
 	
+	public function fetch_users_by_group_id($group_id){
+		$q =  $this->db->query("select u.device_id FROM tbl_users_groups ug, tbl_users u where ug.user_id = u.id and ug.group_id = '$group_id'");
+		return $q->result();
+	}
+
+	public function fetch_device_id($user_id){
+		$q =  $this->db->query("select device_id from tbl_users where id= '$user_id'");
+		return $q->result();
+	}
+
+
+
+
+
+
+
 
 	// public function fetch_users_with_gname(){
 	// 	$result= $this->db->insert('tbl_users',$data);
@@ -138,6 +151,15 @@ class Business_model extends CI_Model{
     	$q =  $this->db->query('select * from tbl_users where role_id != 1');
 			return $q->result();		  
     }
+
+
+
+
+
+
+
+
+
 
 
     public function fetchAllMenu(){

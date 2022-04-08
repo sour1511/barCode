@@ -86,8 +86,56 @@ class WebModel extends CI_Model {
     }
 
 
+    public function fetch_currency_setting($data){
+        header("Content-type:application/json");
+		
+		//auth check
+		$headers = apache_request_headers();
+		$auth_token = $headers['auth_token'];
 
-   
+        $this->auth_token_validation($auth_token);
+		if($this->auth_token_validation($auth_token) == 1){
+			$result =  array('status'=>'failed','message'=> "Authentication failed !");
+		}else{
+    
+            $id = $data['call_id'];
+            $q = $this->db->query("SELECT s.*, c.currency_type FROM tbl_currency_settings as s, tbl_currency c where s.currency_type_id = c.id and s.id = '$id'");    
+            $res = $q->result();
+            $result =  array('status'=>'success','message'=> "Call Details", "data" => $res);
+        }
+
+        return $result;
+    }
+
+    public function updateCallResponse($data){
+        header("Content-type:application/json");
+		
+		//auth check
+		$headers = apache_request_headers();
+		$auth_token = $headers['auth_token'];
+
+        $this->auth_token_validation($auth_token);
+		if($this->auth_token_validation($auth_token) == 1){
+			$result =  array('status'=>'failed','message'=> "Authentication failed !");
+		}else{
+
+            $data = array(
+                "device_id" =>$data['device_id'],
+                "call_id" => $data['call_id'],
+                "json_response" => $data['json_response'],
+                "type" => $data['type'],
+                "status" => $data['status_type']
+            );
+            
+            $this->db->insert('tbl_response', $data);
+
+            $result =  array('status'=>'success','message'=> "Response successfully saved");
+
+        }
+
+        return $result;
+    }
+
    
    
    

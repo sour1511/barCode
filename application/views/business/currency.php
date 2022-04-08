@@ -63,7 +63,7 @@
               <label>Value</label>
               <input type="text" name="mvalue" class="form-control" placeholder="Value"/>
             </div>
-            <input type="hidden" value="0" name="mvalue" />            
+                   
 
 
             <div class="col-sm-2 mb-2 mb-sm-0">

@@ -89,6 +89,7 @@ class Business extends CI_Controller {
 			'currency_type_id' => $this->input->post('currency_type_id'),
 			'trade_type' => $this->input->post('trade_type'),
 			'cost_per_lot' => $this->input->post('cost_per_lot'),
+			'material_order_type' => $this->input->post('material_order'),
 			'maximum_per_lot' => $this->input->post('max_per_lot'),
 			'dynamic_value' => $mvalue
 		);
@@ -108,7 +109,7 @@ class Business extends CI_Controller {
 
 	public function createGroup(){
 		$this->load->model('business_model');
-		$groups = $this->business_model->fetch_users_groups();
+		$groups = $this->business_model->fetch_groups();
 		$this->load->view('business/createGroup', ['groups' => $groups]);
 	}
 
@@ -121,32 +122,36 @@ class Business extends CI_Controller {
 	}
 
 	public function saveGroup(){
-		$arr = $this->input->post('user_ids');
 		$this->load->model('business_model'); 
-		$gdata = array(
-			'gname' => $this->input->post('gname')
-		);
-		$group_id = $this->business_model->group_create($gdata);
+		
+		$gname = $this->input->post('gname');
 
-		for($i = 0; $i < sizeof($arr); $i++){
-			$data = array(
-				'group_id' => $group_id,
-				'user_id' => $arr[$i]
+		$a = $this->business_model->fetch_groupname($gname);
+
+		if($a == 0){
+			$msg = array(
+				'result' => 'success',
+				'msg' => 'Group is already created.'
 			);
-			$this->business_model->insertGroup($data);
+		}else{
+			$gdata = array(
+				'gname' => $this->input->post('gname')
+			);
+			$data = $this->business_model->group_create($gdata);
+			$msg = array(
+				'result' => 'success',
+				'msg' => 'Group is succcessfully created.',
+				'data' => $data
+			);
 		}
-		$msg = array(
-			'result' => 'success',
-			'msg' => 'Group is succcessfully created.'
-		);
 		echo json_encode($msg);
 	}
 
 	public function notification(){
 		$this->load->model('business_model');
 		$users = $this->business_model->fetch_users();
-		$groups = $this->business_model->fetch_users_groups();
-		$this->load->view('business/notification', ['users' => $users, 'users_groups' => $groups ]);
+		$groups = $this->business_model->fetch_groups();
+		$this->load->view('business/notification', ['users' => $users, 'groups' => $groups ]);
 	}
 	
 	public function statusUpdateOrg(){
@@ -195,11 +200,46 @@ class Business extends CI_Controller {
 		echo json_encode($msg);
 	}
 
-
+    //sending push notification to groups and their users
 	public function sendPushNotification(){
-		$arr = $this->input->post('user_ids');
-		$device_id = 'dF-dx0noQD-Z5VmW9wRzFz:APA91bGpHgshqtGR5L0zEK-JppddKRd8tdD74vXKO1RLXaYxxXHlA8alB8cWsohcdpADxqwrefz4b_obaA7eLQXMeXiN_2SRMAQuTj5criDLdcAVkhiHLMQtaK1D2UP7o83KTAiWGNYP';
-		$result = $this->pushNotification($device_id);
+		$ids = $this->input->post('user_ids');
+		$setting_id = $this->input->post('setting_id');
+		$arr = explode(",", $ids);
+		$this->load->model('business_model'); 
+	
+		for($i = 0; $i< sizeof($arr); $i++){
+			$group_id = $arr[$i];
+			$alldevices_id = $this->business_model->fetch_users_by_group_id($group_id);
+
+			foreach ($alldevices_id as $value){
+				$this->pushNotification($value->device_id, $setting_id);
+			}
+		}
+	
+		$msg = array(
+			'result' => 'success',
+			'msg' => 'Push notification is succcessfully sent.'
+		);
+		echo json_encode($msg);
+	}
+
+	//sending push notification to users
+	public function sendPushNotification_users(){
+		$ids = $this->input->post('user_ids');
+		$setting_id = $this->input->post('setting_id');
+		$arr = explode(",", $ids);
+		$this->load->model('business_model'); 
+	
+		for($i = 0; $i< sizeof($arr); $i++){
+			$user_id = $arr[$i];
+			$device_ids = $this->business_model->fetch_device_id($user_id);
+
+			foreach($device_ids as $value){
+				$this->pushNotification($value->device_id, $setting_id);
+			}
+			
+		}
+	
 		$msg = array(
 			'result' => 'success',
 			'msg' => 'Push notification is succcessfully sent.'
@@ -208,7 +248,8 @@ class Business extends CI_Controller {
 	}
 
 
-	public function pushNotification($device_id){
+
+	public function pushNotification($device_id, $setting_id){
 		 // FCM API Url
 		 $url = 'https://fcm.googleapis.com/fcm/send';
 
@@ -224,7 +265,7 @@ class Business extends CI_Controller {
 		 // Add notification content to a variable for easy reference
 		 $notifData = [
 		   'title' => "Trade Currency Setting",
-		   'body' => "Test notification body",
+		   'body' => "Currency Setting ID : ".$setting_id,
 		 ];
 	   
 		 $dataPayload = ['to'=> 'Sourabh', 
@@ -252,11 +293,12 @@ class Business extends CI_Controller {
 		 $result = curl_exec($ch);
 		 // Close curl after call
 		 curl_close($ch);
+		 //print_r($result);
 	   
 		 return $result;
 	}
 	
-
+    
 	
 	
 

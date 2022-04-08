@@ -116,7 +116,7 @@
                   		foreach ($users as $value) {
                         $group_id = $value->group_id;
                         $this->load->model('business_model');
-		                    $gname = $this->business_model->fetch_groupname($group_id);
+		                    $gname = $this->business_model->fetch_gname($group_id);
                   	?>
                     <tr>
                       <td><input type="checkbox" class= "user_checkbox_id" name="user_checkbox_id[]" value="<?php echo $value->id; ?>"/></td>
