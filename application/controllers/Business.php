@@ -265,7 +265,7 @@ class Business extends CI_Controller {
 		 // Add notification content to a variable for easy reference
 		 $notifData = [
 		   'title' => "Trade Currency Setting",
-		   'body' => "Currency Setting ID : ".$setting_id,
+		   'body' => $setting_id,
 		 ];
 	   
 		 $dataPayload = ['to'=> 'Sourabh', 
