@@ -86,12 +86,23 @@ class Business extends CI_Controller {
 		}
 		
 		$data = array(
+			'client_code' => 'MGSG0003',
+			'exchange' => 'NSE',
+			'trade_type' => $this->input->post('trade_type'),
 			'currency_type_id' => $this->input->post('currency_type_id'),
 			'trade_type' => $this->input->post('trade_type'),
 			'cost_per_lot' => $this->input->post('cost_per_lot'),
 			'material_order_type' => $this->input->post('material_order'),
 			'maximum_per_lot' => $this->input->post('max_per_lot'),
-			'dynamic_value' => $mvalue
+			'dynamic_value' => $mvalue,
+			'symbol_token' => $this->input->post('symbol_token'),
+			'product_type' => $this->input->post('product_type'),
+			'order_duration' => $this->input->post('order_duration'),
+			'price' => $this->input->post('price'),
+			'trigger_price' => $this->input->post('tprice'),
+			'disclosed_quantity' => $this->input->post('disclosed_quantity'),
+			'amount_order' => $this->input->post('amount_order'),
+				
 		);
 			
 		$this->load->model('business_model'); 
@@ -106,6 +117,113 @@ class Business extends CI_Controller {
 		echo json_encode($msg);
     }
 
+
+	public function saveCurrencySettings(){
+		if(!empty($_FILES["file"]["name"]))
+		{
+			// Allowed mime types
+			$fileMimes = array(
+				'text/x-comma-separated-values',
+				'text/comma-separated-values',
+				'application/octet-stream',
+				'application/vnd.ms-excel',
+				'application/x-csv',
+				'text/x-csv',
+				'text/csv',
+				'application/csv',
+				'application/excel',
+				'application/vnd.msexcel',
+				'text/plain'
+			);
+
+			// Validate whether selected file is a CSV file
+			if (!empty($_FILES['file']['name']) && in_array($_FILES['file']['type'], $fileMimes))
+			{
+					// Open uploaded CSV file with read-only mode
+					$csvFile = fopen($_FILES['file']['tmp_name'], 'r');
+
+					// Skip the first line
+					fgetcsv($csvFile);
+
+					// Parse data from CSV file line by line
+					while (($getData = fgetcsv($csvFile, 10000, ",")) !== FALSE)
+					{
+					
+						$row_data = array(
+							'ExchangeCode'  => $getData[0],
+							'BuyOrSell'  => $getData[1],
+							'Product' => $getData[2],
+							'ScriptName'  => $getData[3],
+							'Qty'  => $getData[4],
+							'Lot' => $getData[5],
+							'OrderType'  => $getData[6],
+							'Price'  => $getData[7],
+							'ClientCode' => $getData[8],
+							'DiscQty'  => $getData[9],
+							'TriggerPrice' => $getData[10]
+						);
+
+						$this->load->model('business_model');
+						$this->business_model->insertEquitySettings($row_data);
+					
+					}
+
+					
+
+					// Close opened CSV file
+					fclose($csvFile);
+
+					echo "Success";
+				
+			}
+			else
+			{
+				echo "Error1";
+			}
+		}else{
+		echo "Error2";  
+		}
+	}
+
+
+
+	public function saveCurrencySettings1(){
+		if(!empty($_FILES['file']['name']))
+		{
+			$file_data = fopen($_FILES['file']['tmp_name'], 'r');
+
+			print_r($file_data);
+			die();
+			$column = fgetcsv($file_data);
+			
+			while($row = fgetcsv($file_data))
+			{
+				$row_data[] = array(
+					'ExchangeCode'  => $row[0],
+					'BuyOrSell'  => $row[1],
+					'Product' => $row[2],
+					'ScriptName'  => $row[3],
+					'Qty'  => $row[4],
+					'Lot' => $row[5],
+					'OrderType'  => $row[6],
+					'Price'  => $row[7],
+					'ClientCode' => $row[8],
+					'DiscQty'  => $row[9],
+					'TriggerPrice' => $row[10]
+				);
+			}
+
+			$output = array(
+				'column'  => $column,
+				'row_data'  => $row_data
+			);
+			
+			$this->load->model('business_model');
+			$this->business_model->insertEquitySettings($row_data);
+
+			echo json_encode($output);
+		}
+	}
 
 	public function createGroup(){
 		$this->load->model('business_model');

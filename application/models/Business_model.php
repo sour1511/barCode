@@ -98,6 +98,13 @@ class Business_model extends CI_Model{
 		return $q->result();
 	}
 
+	public function insertEquitySettings($data){
+		$this->db->insert('tbl_equity_settings',$data);
+		$id = $this->db->insert_id();
+		$q = $this->db->query("select * from tbl_equity_settings where id = '$id'");
+		return $q->row();
+	}
+
 
 
 

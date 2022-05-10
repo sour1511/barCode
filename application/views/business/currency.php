@@ -38,6 +38,7 @@
               <?php echo form_error('currency_type_id'); ?>
             </div>
 
+           
             <div class="col-sm-2 mb-2 mb-sm-0">
               <label>Treade Type</label>
               <select class="form-control" name="trade_type" required>
@@ -63,9 +64,7 @@
               <label>Value</label>
               <input type="text" name="mvalue" class="form-control" placeholder="Value"/>
             </div>
-                   
-
-
+            
             <div class="col-sm-2 mb-2 mb-sm-0">
               <label>Cost Per Lot</label>
               <input type="text" name="cost_per_lot" class="form-control" placeholder="Cost Per Lot" required/>
@@ -77,6 +76,65 @@
               <input type="text" name="max_per_lot" class="form-control" placeholder="Max Per Lot" required/>
                <?php echo form_error('max_per_lot'); ?>
             </div>
+
+            <div class="col-sm-2 mb-2 mb-sm-0">
+              <label>Symbol Token</label>
+              <input type="text" name="symbol_token" class="form-control" placeholder="Symbol Token" required/>
+               <?php echo form_error('symboltoken'); ?>
+            </div>
+
+            <div class="col-sm-2 mb-2 mb-sm-0">
+              <label>Product Type</label>
+              <select class="form-control" name="product_type" id= "product_type" required>
+                 <option>Product Type</option>
+                 <option value="1">NORMAL</option>
+                 <option value="2">DELIVERY</option>
+                 <option value="3">SELLFROMDP</option>
+                 <option value="4">VALUEPLUS</option>
+                 <option value="5">BTST</option>
+                 <option value="6">MTF</option>     
+               </select>
+               <?php echo form_error('material_order'); ?>
+            </div>
+
+             <div class="col-sm-2 mb-2 mb-sm-0">
+              <label>Order duration</label>
+              <select class="form-control" name="order_duration" id= "order_duration" required>
+                 <option>Order Duration</option>
+                 <option value="1">DAY</option>
+                 <option value="2">GTC</option>
+                 <option value="3">GTD</option>
+                 <option value="4">IOC</option>
+              </select>
+               <?php echo form_error('order_duration'); ?>
+            </div>
+
+            <div class="col-sm-2 mb-2 mb-sm-0">
+              <label>Price</label>
+              <input type="text" name="price" class="form-control" placeholder="price" required/>
+               <?php echo form_error('price'); ?>
+            </div>
+
+            <div class="col-sm-2 mb-2 mb-sm-0">
+              <label>Trigger Price</label>
+              <input type="text" name="tprice" class="form-control" placeholder="Trigger price" required/>
+               <?php echo form_error('tprice'); ?>
+            </div>
+
+
+            <div class="col-sm-2 mb-2 mb-sm-0">
+              <label>Dis-closed Quantity</label>
+              <input type="text" name="disclosed_quantity" class="form-control" placeholder="Dis-closed Quantity" required/>
+               <?php echo form_error('disclosed_quantity'); ?>
+            </div>
+
+            <div class="col-sm-2 mb-2 mb-sm-0">
+              <label>Amount Order</label>
+              <input type="text" name="amount_order" class="form-control" placeholder="Amount Order" required/>
+               <?php echo form_error('amount_order'); ?>
+            </div>
+
+            
           </div>  
      
           <div class="d-flex justify-content-center">
@@ -266,7 +324,7 @@
     });
 
     function redirectfunction(id){
-      location.replace('http://localhost/TradeTnex/index.php/Business/notification?id='+id);
+      location.replace('http://3.111.113.235/MarketJini/index.php/Business/notification?id='+id);
     }
      
 </script>
