@@ -107,7 +107,11 @@ class Business_model extends CI_Model{
 
 
 
-
+	public function group_create($data){
+		$this->db->insert('tbl_group',$data);
+    	$insert_id = $this->db->insert_id();
+    	return $insert_id;
+	}
 
 
 

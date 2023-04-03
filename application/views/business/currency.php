@@ -38,7 +38,7 @@
               <?php echo form_error('currency_type_id'); ?>
             </div>
 
-           
+
             <div class="col-sm-2 mb-2 mb-sm-0">
               <label>Treade Type</label>
               <select class="form-control" name="trade_type" required>
@@ -153,6 +153,12 @@
               <thead>
                 <tr>
                   <th>Currency Name</th>
+                  <th>Symbol Token</th>
+                  <th>Product Type</th>
+                  <th>Order Duration</th>
+                  <th>Price</th>
+                  <th>Trigger Price</th>
+                  <th>Qty In Lot</th>
                   <th>Trade Type</th>
                   <th>Material Order</th>
                   <th>Dynamic Value</th>
@@ -163,6 +169,12 @@
               <tfoot>
                 <tr>
                   <th>Currency Name</th>
+                  <th>Symbol Token</th>
+                  <th>Product Type</th>
+                  <th>Order Duration</th>
+                  <th>Price</th>
+                  <th>Trigger Price</th>
+                  <th>Qty In Lot</th>
                   <th>Trade Type</th>
                   <th>Material Order</th>
                   <th>Dynamic Value</th>
@@ -187,12 +199,30 @@
                         $md_type = "Stop Loss";
                       }
 
+                      if($value->product_type == 1){
+                        $product_type = "Normal";
+                      }else if($value->product_type == 2){
+                        $product_type = "Delivery";
+                      }else if($value->product_type == 3){
+                        $product_type = "Sell From DP";
+                      }else if($value->product_type == 4){
+                        $product_type = "Value Plus";
+                      }else if($value->product_type == 5){
+                        $product_type = "BTST";
+                      }else{
+                        $product_type = "MTF";
+                      }
+
                      
 
 
                 ?>
                 <tr>
                   <td><?php echo $value->currency_type; ?></td>
+                  <td><?php echo $value->symbol_token; ?></td>
+                  <td><?php echo $product_type; ?></td>
+                  <td><?php echo $value->order_duration; ?></td>
+                  <td><?php echo $value->price; ?></td>
                   <td><?php echo $trade_type; ?></td>
                   <td><?php echo $md_type; ?></td>
                   <td><?php echo $value->dynamic_value; ?></td>

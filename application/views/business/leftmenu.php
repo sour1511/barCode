@@ -99,13 +99,13 @@
         </a>
       </li> 
 
-      <!-- Nav Item - Push notification
+    
       <li class="nav-item active">
         <a class="nav-link" href="<?php echo site_url('Business/notification?id=0'); ?>">
           <i class="fas fa-fw fa-user"></i>
           <span>Push Notification</span>
         </a>
-      </li>  -->
+      </li> 
     
 
       <!-- Sidebar Toggler (Sidebar) -->
