@@ -3,7 +3,7 @@
  <!-- Begin Page Content -->
 <div class="container-fluid">
 
-   <center><h1>Welcome MarketJini</h1></center> <br>
+   <center><h1>Welcome BarCode Inventory</h1></center> <br>
     <!-- Content Row -->
     <div class="row">
 
