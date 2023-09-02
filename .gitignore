@@ -1,4 +1,4 @@
 #all ignore files
-/config/database.php
-/config/config.php
+application/config/database.php
+application/config/config.php
 /db
