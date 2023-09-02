@@ -5,7 +5,7 @@ class WebModel extends CI_Model {
 
     public function __construct() { 
         parent::__construct();
-        
+        error_reporting(E_ALL & ~E_NOTICE);
         
     }
 
