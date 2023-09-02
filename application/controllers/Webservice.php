@@ -64,10 +64,10 @@ class Webservice extends CI_Controller {
    
    
    
+   //API of barcode inventory
    
    
-   
-    //login
+    //login 
     public function login(){
       $data = (array) json_decode(file_get_contents('php://input')); 
       
