@@ -164,56 +164,52 @@ class WebModel extends CI_Model {
     public function loginuser($data){
       
       $email = $data['email'];
-      $password = $data['password'];  
+      $password = $data['password'];
+      $device_id = $data['device_id'];  
 
       if (strpos($email, '@') !== false) {
         
         $this->db->where(['email' =>$email, 'password' => $password]);
         $user = $this->db->get('tbl_users')->row();
 
-      }else{
-
-         $data = $this->db->query("SELECT a.id, a.fname, a.lname, a.mobno, a.email, a.password, a.image, a.cdate, b.is_verified as verified FROM tbl_users a, tbl_sms_otp b where a.mobno = b.mobno and a.mobno = ".$email);
-        $user = $data->row();  
-      }
-
-
-      if($user){
-
-        if($user->verified == 1){
-              $user_id = $user->id;
+       }
+        if($user){
 
             $a['id'] = $user->id;
             $a['fname'] = $user->fname;
             $a['lname'] = $user->lname;
             $a['email'] = $user->email;
             $a['password'] = $user->password;
-            $a['image'] = $user->image;
             $a['mobno'] = $user->mobno;
-            $a['verified'] = $user->verified;
-            
 
-            //fetching profile info
-            $this->db->where('user_id',$user_id);
-            $profile = $this->db->get('tbl_profile')->row();
 
-            if($profile){
-                $a['pincode'] = $profile->pincode;
-                $a['building_no'] = $profile->building_no;
-                $a['road_name'] = $profile->road_name;
-                $a['landmark'] = $profile->landmark;
-                $a['state'] = $profile->state;
-                $a['city'] = $profile->city;
-            }    
-            
-            
-            $result =  array('status'=>'success','message'=> "SignIn Successfully",'user'=>$a);
+            //generate token
+            $token = bin2hex(openssl_random_pseudo_bytes(25));
+
+            $this->db->where(['device_id' =>$device_id, 'user_id' => $user->id]);
+            $data = $this->db->get('tbl_authentication')->row();
+
+            if($data){
+                $update = array (
+                    "auth_token" => $token
+                );    
+
+                $this->db->where('device_id',$device_id);
+                $this->db->update('tbl_authentication', $update);
+            }else{
+                $data = array(
+                    "device_id" =>$device_id,
+                    "user_id" => $user->id,
+                    "auth_token" => $token
+                );
+                
+                $this->db->insert('tbl_authentication', $data);
+            }
+           
+            $result =  array('status'=>'success','message'=> "SignIn Successfully",'user_data'=>$a, 'auth_token' => $token);
+
         }else{
-            $result =  array('status'=>'success','message'=> "User is not verified","verified" => 0);
-        }
-          
-        
-        }else{
+
             $result =  array('status'=>'failure','message'=> "Invalid credentails");
         }
 
